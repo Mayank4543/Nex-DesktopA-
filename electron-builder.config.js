@@ -11,12 +11,16 @@ module.exports = {
   ],
   win: {
     target: ['nsis', 'portable'],
-    icon: 'build/icon.ico',
+    signAndEditExecutable: false,
   },
   nsis: {
     oneClick: false,
     allowToChangeInstallationDirectory: true,
     createDesktopShortcut: true,
     createStartMenuShortcut: true,
+    artifactName: '${productName}-${version}-setup.${ext}',
+  },
+  portable: {
+    artifactName: '${productName}-${version}-portable.${ext}',
   },
 };

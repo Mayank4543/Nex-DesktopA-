@@ -89,7 +89,23 @@ npm run build
 ```bash
 npm run package
 ```
-The output installer/portable binary will be created in the `release/` folder.
+The output installer and portable binary will be created in the `release/` folder:
+
+- `Nexa AI Assistant-<version>-setup.exe` — standard Windows installer
+- `Nexa AI Assistant-<version>-portable.exe` — portable build
+
+### Download a deployed Windows build
+
+Push a version tag to build and publish downloadable Windows `.exe` files automatically:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+GitHub Actions runs the packaging workflow and attaches the installer and portable executable to the corresponding GitHub Release. Users can download the `.exe` files from the repository's **Releases** page without installing Node.js.
+
+You can also run the workflow manually from the repository's **Actions** tab. The manual run uploads the same files as a `Nexa-Windows` workflow artifact.
 
 ---
 
