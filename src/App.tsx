@@ -13,7 +13,6 @@ const App: React.FC = () => {
   const addToast = useAssistantStore((s) => s.addToast);
   const updateSettings = useAssistantStore((s) => s.updateSettings);
 
-
   useEffect(() => {
     // Load saved settings from Electron
     window.electronAPI?.getSettings().then((settings) => {
