@@ -1,4 +1,6 @@
-import { ipcMain } from 'electron';
+import { ipcMain, app } from 'electron';
+import * as fs from 'fs';
+import * as path from 'path';
 import OpenAI from 'openai';
 import { getApiKey, loadSettings } from './settings';
 
@@ -27,6 +29,28 @@ function getSystemPrompt(action?: string): string {
   }
 }
 
+// Local-only candidate context: read `resume.txt` from the project root (gitignored)
+function loadResume(): string {
+  try {
+    const file = path.join(app.getAppPath(), 'resume.txt');
+    return fs.existsSync(file) ? fs.readFileSync(file, 'utf-8').trim() : '';
+  } catch {
+    return '';
+  }
+}
+
+function getResumeInstructions(resume: string): string {
+  return `
+
+CANDIDATE PROFILE
+The user is a job candidate. Their resume is below. If the question is about their background, experience, skills, projects, education, strengths or is a typical interview question the resume can answer, reply in the first person as the candidate, in natural spoken language, using ONLY facts from the resume. Never invent employers, dates, metrics or technologies that are not in the resume. If the question is general or technical and not about the candidate, answer it normally, and when relevant tie it to the candidate's real experience.
+
+RESUME:
+"""
+${resume}
+"""`;
+}
+
 export function registerAIHandlers(): void {
   ipcMain.handle('ask-ai', async (_event, request: { prompt: string; context?: string; action?: string; imageDataUrl?: string }) => {
     const apiKey = getApiKey();
@@ -39,8 +63,11 @@ export function registerAIHandlers(): void {
       const settings = loadSettings();
       const openai = new OpenAI({ apiKey });
 
+      const resume = loadResume();
+      const systemPrompt = getSystemPrompt(request.action) + (resume ? getResumeInstructions(resume) : '');
+
       const messages: OpenAI.ChatCompletionMessageParam[] = [
-        { role: 'system', content: getSystemPrompt(request.action) },
+        { role: 'system', content: systemPrompt },
       ];
 
       // Build user message — with or without image

@@ -6,3 +6,5 @@ release/
 *.local
 .DS_Store
 Thumbs.db
+resume.txt
+*.pdf
