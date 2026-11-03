@@ -50,7 +50,7 @@ export const ControlBar: React.FC = () => {
       <div className="flex items-center gap-1.5 no-drag">
         {isBrowser && (
           <a
-            href="https://github.com/Mayank4543/Nex-DesktopA-/releases/latest"
+            href="https://github.com/Mayank4543/Nex-DesktopA-/releases/latest/download/Nexa-AI-Assistant-setup.exe"
             target="_blank"
             rel="noreferrer"
             className="flex items-center gap-1.5 rounded-lg bg-nexa-accent px-2.5 py-1 text-[11px] font-semibold text-white shadow-glow transition-colors hover:bg-nexa-accent-hover"

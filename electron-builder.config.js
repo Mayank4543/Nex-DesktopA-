@@ -9,6 +9,7 @@ module.exports = {
     'dist/**/*',
     'dist-electron/**/*',
   ],
+  asar: true,
   win: {
     target: ['nsis', 'portable'],
     signAndEditExecutable: false,
@@ -18,9 +19,9 @@ module.exports = {
     allowToChangeInstallationDirectory: true,
     createDesktopShortcut: true,
     createStartMenuShortcut: true,
-    artifactName: '${productName}-${version}-setup.${ext}',
+    artifactName: 'Nexa-AI-Assistant-setup.${ext}',
   },
   portable: {
-    artifactName: '${productName}-${version}-portable.${ext}',
+    artifactName: 'Nexa-AI-Assistant-portable.${ext}',
   },
 };

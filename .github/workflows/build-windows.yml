@@ -33,7 +33,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Nexa-Windows
-          path: release/*
+          path: |
+            release/*-setup.exe
+            release/*-portable.exe
           if-no-files-found: error
 
       - name: Publish GitHub release
@@ -42,7 +44,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $assets = Get-ChildItem -Path release -File | ForEach-Object { $_.FullName }
+          $assets = @(
+            (Get-ChildItem -Path release -Filter '*-setup.exe').FullName
+            (Get-ChildItem -Path release -Filter '*-portable.exe').FullName
+          )
           gh release create "${{ github.ref_name }}" $assets `
             --repo "${{ github.repository }}" `
             --title "Nexa ${{ github.ref_name }}" `

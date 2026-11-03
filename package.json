@@ -9,7 +9,7 @@
     "dev": "vite",
     "build": "npx tsc && vite build",
     "preview": "vite preview",
-    "package": "npm run build && electron-builder"
+    "package": "npm run build && electron-builder --publish never"
   },
   "dependencies": {
     "electron-squirrel-startup": "^1.0.1",
