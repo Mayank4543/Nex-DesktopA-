@@ -107,6 +107,8 @@ GitHub Actions runs the packaging workflow and attaches the installer and portab
 
 You can also run the workflow manually from the repository's **Actions** tab. The manual run uploads the same files as a `Nexa-Windows` workflow artifact.
 
+When the web app is deployed, browser users can click the **Download** button in the top-right corner to open the latest release and download the Windows installer.
+
 ---
 
 ## Project Architecture

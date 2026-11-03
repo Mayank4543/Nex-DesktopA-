@@ -31,6 +31,8 @@ export const ControlBar: React.FC = () => {
     setShowSettings(!showSettings);
   };
 
+  const isBrowser = !window.electronAPI;
+
   return (
     <div className="drag-region flex items-center justify-between px-4 py-2.5 rounded-t-3xl">
       {/* Left — Branding */}
@@ -46,6 +48,23 @@ export const ControlBar: React.FC = () => {
 
       {/* Right — Controls */}
       <div className="flex items-center gap-1.5 no-drag">
+        {isBrowser && (
+          <a
+            href="https://github.com/Mayank4543/Nex-DesktopA-/releases/latest"
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-1.5 rounded-lg bg-nexa-accent px-2.5 py-1 text-[11px] font-semibold text-white shadow-glow transition-colors hover:bg-nexa-accent-hover"
+            title="Download the Windows desktop app"
+          >
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 3v12" />
+              <path d="m7 10 5 5 5-5" />
+              <path d="M5 21h14" />
+            </svg>
+            Download
+          </a>
+        )}
+
         {/* Always on top */}
         <button
           onClick={toggleAlwaysOnTop}
