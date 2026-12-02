@@ -28,7 +28,7 @@ function createWindow(): void {
     transparent: true,
     resizable: true,
     alwaysOnTop: settings.alwaysOnTop ?? true,
-    skipTaskbar: false,
+    skipTaskbar: true,
     show: false,
     backgroundColor: '#00000000',
     webPreferences: {
