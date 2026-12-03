@@ -1,4 +1,5 @@
-import { app, BrowserWindow, desktopCapturer, ipcMain, session } from 'electron';
+import { app, BrowserWindow, desktopCapturer, dialog, ipcMain, session } from 'electron';
+import { autoUpdater } from 'electron-updater';
 import * as path from 'path';
 import { registerScreenshotHandlers } from './ipc/screenshot';
 import { registerShortcuts, unregisterShortcuts } from './ipc/shortcuts';
@@ -131,6 +132,64 @@ function createWindow(): void {
   });
 }
 
+function configureAutoUpdates(): void {
+  if (
+    !app.isPackaged ||
+    process.platform !== 'win32' ||
+    process.env.PORTABLE_EXECUTABLE_DIR
+  ) {
+    return;
+  }
+
+  autoUpdater.autoDownload = false;
+  autoUpdater.autoInstallOnAppQuit = true;
+  autoUpdater.on('error', (error) => {
+    console.error('[AutoUpdater] Update failed:', error);
+  });
+  autoUpdater.on('update-available', (info) => {
+    void (async () => {
+      const { response } = await dialog.showMessageBox({
+        type: 'info',
+        title: 'Nexa update available',
+        message: `Nexa ${info.version} is available.`,
+        detail: `You are using version ${app.getVersion()}. Download this update now?`,
+        buttons: ['Download update', 'Later'],
+        defaultId: 0,
+        cancelId: 1,
+      });
+
+      if (response === 0) {
+        await autoUpdater.downloadUpdate();
+      }
+    })().catch((error: unknown) => {
+      console.error('[AutoUpdater] Could not start update download:', error);
+    });
+  });
+  autoUpdater.on('update-downloaded', (info) => {
+    void (async () => {
+      const { response } = await dialog.showMessageBox({
+        type: 'info',
+        title: 'Nexa update ready',
+        message: `Nexa ${info.version} has been downloaded.`,
+        detail: 'Install it now, or later when you quit Nexa.',
+        buttons: ['Restart and install', 'Later'],
+        defaultId: 0,
+        cancelId: 1,
+      });
+
+      if (response === 0) {
+        autoUpdater.quitAndInstall();
+      }
+    })().catch((error: unknown) => {
+      console.error('[AutoUpdater] Could not prompt to install update:', error);
+    });
+  });
+
+  void autoUpdater.checkForUpdates().catch((error: unknown) => {
+    console.error('[AutoUpdater] Could not check for updates:', error);
+  });
+}
+
 // Security & Permissions setup
 app.on('ready', () => {
   // Allow microphone/media/speech permissions in Electron
@@ -182,6 +241,7 @@ app.whenReady().then(() => {
   registerTranscriptionHandlers();
 
   createWindow();
+  configureAutoUpdates();
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) {

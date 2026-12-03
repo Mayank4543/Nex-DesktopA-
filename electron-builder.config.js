@@ -15,6 +15,13 @@ module.exports = {
     target: ['nsis', 'portable'],
     icon: 'build/icon.ico',
   },
+  publish: [
+    {
+      provider: 'github',
+      owner: 'Mayank4543',
+      repo: 'Nex-DesktopA-',
+    },
+  ],
   nsis: {
     oneClick: false,
     allowToChangeInstallationDirectory: true,
