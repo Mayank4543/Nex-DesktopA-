@@ -1,6 +1,6 @@
 {
   "name": "nexa-ai-assistant",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Nexa — Desktop AI Assistant powered by OpenAI",
   "main": "dist-electron/main.js",
   "author": "Nexa",
