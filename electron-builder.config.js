@@ -8,11 +8,12 @@ module.exports = {
   files: [
     'dist/**/*',
     'dist-electron/**/*',
+    'build/icon.ico',
   ],
   asar: true,
   win: {
     target: ['nsis', 'portable'],
-    signAndEditExecutable: false,
+    icon: 'build/icon.ico',
   },
   nsis: {
     oneClick: false,

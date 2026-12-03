@@ -16,6 +16,10 @@ let mainWindow: BrowserWindow | null = null;
 
 const VITE_DEV_SERVER_URL = process.env.VITE_DEV_SERVER_URL;
 
+if (process.platform === 'win32') {
+  app.setAppUserModelId('com.nexa.aiassistant');
+}
+
 function createWindow(): void {
   const settings = loadSettings();
 
@@ -28,8 +32,9 @@ function createWindow(): void {
     transparent: true,
     resizable: true,
     alwaysOnTop: settings.alwaysOnTop ?? true,
-    skipTaskbar: true,
+    skipTaskbar: false,
     show: false,
+    icon: path.join(__dirname, '../build/icon.ico'),
     backgroundColor: '#00000000',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
